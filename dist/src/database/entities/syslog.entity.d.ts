@@ -23,10 +23,20 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
 import { Document } from "mongoose";
-export declare class SysLog extends Document {
-    message: string;
-    level: string;
-    metadata: Record<string, any>;
+export type SysLogDocument = SysLog & Document;
+export declare class SysLog {
+    SHOSTNAME: string;
+    SETAPA: string;
+    SATIVIDADE: string;
+    SREQUEST?: string;
+    SRESPONSE?: string;
+    SSTATUS: "EXECUTADO" | "EM_ANDAMENTO" | "ERRO";
+    SNMUSERCRIACAO: string;
+    ERRO?: {
+        TIPOERRO?: string;
+        SMESSAGE?: string;
+        SIMAGE?: string;
+    };
 }
 export declare const SysLogSchema: import("mongoose").Schema<SysLog, import("mongoose").Model<SysLog, any, any, any, Document<unknown, any, SysLog> & SysLog & {
     _id: import("mongoose").Types.ObjectId;

@@ -11,23 +11,53 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SysLogSchema = exports.SysLog = void 0;
 const mongoose_1 = require("@nestjs/mongoose");
-const mongoose_2 = require("mongoose");
-let SysLog = class SysLog extends mongoose_2.Document {
+let SysLog = class SysLog {
 };
 __decorate([
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", String)
-], SysLog.prototype, "message", void 0);
+], SysLog.prototype, "SHOSTNAME", void 0);
 __decorate([
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", String)
-], SysLog.prototype, "level", void 0);
+], SysLog.prototype, "SETAPA", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({ type: Object }),
+    (0, mongoose_1.Prop)({ required: true }),
+    __metadata("design:type", String)
+], SysLog.prototype, "SATIVIDADE", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", String)
+], SysLog.prototype, "SREQUEST", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", String)
+], SysLog.prototype, "SRESPONSE", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ required: true, enum: ["EXECUTADO", "EM_ANDAMENTO", "ERRO"] }),
+    __metadata("design:type", String)
+], SysLog.prototype, "SSTATUS", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ required: true }),
+    __metadata("design:type", String)
+], SysLog.prototype, "SNMUSERCRIACAO", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: {
+            TIPOERRO: { type: String, maxlength: 5 },
+            SMESSAGE: { type: String },
+            SIMAGE: { type: String, maxlength: 150 },
+        },
+        required: false,
+    }),
     __metadata("design:type", Object)
-], SysLog.prototype, "metadata", void 0);
+], SysLog.prototype, "ERRO", void 0);
 SysLog = __decorate([
-    (0, mongoose_1.Schema)({ collection: "syslog", timestamps: true })
+    (0, mongoose_1.Schema)({
+        collection: "TB_LOG",
+        timestamps: { createdAt: "DDTCRIACAO", updatedAt: false },
+        versionKey: false,
+    })
 ], SysLog);
 exports.SysLog = SysLog;
 exports.SysLogSchema = mongoose_1.SchemaFactory.createForClass(SysLog);

@@ -1,8 +1,19 @@
 import { SysLogService } from "./syslog.service";
-import { SysLog } from "../../../database/entities/syslog.entity";
+import { SysLogDTO } from "./dto/syslog.dto";
+import { SysLog } from "src/database/entities/syslog.entity";
 export declare class SysLogController {
     private readonly sysLogService;
     constructor(sysLogService: SysLogService);
-    createLog(message: string, level: string, metadata?: Record<string, any>): Promise<SysLog>;
     findAll(): Promise<SysLog[]>;
+    findById(idLog: string): Promise<SysLog | null>;
+    updateById(id: string, update: Partial<SysLogDTO>): Promise<{
+        success: boolean;
+        message: string;
+        data?: SysLog;
+    }>;
+    createLog(solicitacao: SysLogDTO): Promise<SysLog>;
+    deleteById(id: string): Promise<{
+        success: boolean;
+        message: string;
+    }>;
 }

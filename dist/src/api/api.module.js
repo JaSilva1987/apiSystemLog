@@ -10,6 +10,7 @@ exports.ApiModule = void 0;
 const common_1 = require("@nestjs/common");
 const core_1 = require("@nestjs/core");
 const logging_interceptor_1 = require("./interceptors/logging.interceptor");
+const syslog_module_1 = require("./modules/syslog/syslog.module");
 let ApiModule = class ApiModule {
 };
 ApiModule = __decorate([
@@ -21,7 +22,7 @@ ApiModule = __decorate([
                 useClass: logging_interceptor_1.LoggingInterceptor,
             },
         ],
-        imports: [],
+        imports: [syslog_module_1.SysLogModule],
     })
 ], ApiModule);
 exports.ApiModule = ApiModule;

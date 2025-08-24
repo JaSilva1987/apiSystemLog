@@ -1,16 +1,49 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { Document } from "mongoose";
 
-@Schema({ collection: "syslog", timestamps: true })
-export class SysLog extends Document {
+export type SysLogDocument = SysLog & Document;
+
+@Schema({
+  collection: "TB_LOG",
+  timestamps: { createdAt: "DDTCRIACAO", updatedAt: false },
+  versionKey: false,
+})
+export class SysLog {
   @Prop({ required: true })
-  message: string;
+  SHOSTNAME: string;
 
   @Prop({ required: true })
-  level: string; // Ex: 'info', 'error', 'warn'
+  SETAPA: string;
 
-  @Prop({ type: Object })
-  metadata: Record<string, any>; // Dados adicionais
+  @Prop({ required: true })
+  SATIVIDADE: string;
+
+  @Prop()
+  SREQUEST?: string;
+
+  @Prop()
+  SRESPONSE?: string;
+
+  @Prop({ required: true, enum: ["EXECUTADO", "EM_ANDAMENTO", "ERRO"] })
+  SSTATUS: "EXECUTADO" | "EM_ANDAMENTO" | "ERRO";
+
+  @Prop({ required: true })
+  SNMUSERCRIACAO: string;
+
+  // Novo campo opcional para erros
+  @Prop({
+    type: {
+      TIPOERRO: { type: String, maxlength: 5 },
+      SMESSAGE: { type: String },
+      SIMAGE: { type: String, maxlength: 150 },
+    },
+    required: false,
+  })
+  ERRO?: {
+    TIPOERRO?: string;
+    SMESSAGE?: string;
+    SIMAGE?: string;
+  };
 }
 
 export const SysLogSchema = SchemaFactory.createForClass(SysLog);

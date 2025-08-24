@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { APP_INTERCEPTOR } from "@nestjs/core";
 import { LoggingInterceptor } from "./interceptors/logging.interceptor";
+import { SysLogModule } from "./modules/syslog/syslog.module";
 
 @Module({
   controllers: [],
@@ -10,6 +11,6 @@ import { LoggingInterceptor } from "./interceptors/logging.interceptor";
       useClass: LoggingInterceptor,
     },
   ],
-  imports: [],
+  imports: [SysLogModule],
 })
 export class ApiModule {}
