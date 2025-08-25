@@ -21,7 +21,7 @@ async function bootstrap() {
     (0, fs_1.writeFileSync)("./swagger-spec.json", JSON.stringify(document));
     app.useGlobalFilters(new http_exception_filter_1.HttpExceptionFilter());
     app.enableCors();
-    await app.listen(process.env.PORT || 3001);
+    await app.listen(process.env.PORT || 3030);
 }
 bootstrap();
 //# sourceMappingURL=main.js.map

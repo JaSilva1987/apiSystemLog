@@ -22,7 +22,3 @@ import { DatabaseModule } from "./database/database.module";
   providers: [],
 })
 export class AppModule {}
-//poclog
-//Vivo@2025
-
-// mongodb+srv://poclog:Vivo@2025@pocloc.xazmqgp.mongodb.net/?retryWrites=true&w=majority&appName=PocLoc

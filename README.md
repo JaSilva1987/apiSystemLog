@@ -162,7 +162,7 @@ Authorization: Bearer <seu-token-jwt>
 
 Após subir a aplicação, acesse:
 ```
-http://localhost:3000/api-docs
+http://localhost:3001/
 ```
 
 ---
