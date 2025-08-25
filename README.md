@@ -47,6 +47,7 @@ src/
 ├── dto/             # Data Transfer Objects
 ├── common/          # Helpers, filtros e interceptors
 └── ...
+```
 
 # 📦 Instalação
 
