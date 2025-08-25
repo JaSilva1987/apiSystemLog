@@ -37,13 +37,15 @@ O objetivo é fornecer uma interface simples e segura para **armazenar, consulta
 
 ---
 
-## 📂 **Estrutura do Projeto**
+## 📂 Estrutura do Projeto
+
+```text
 src/
-├── main.ts # Ponto de entrada
-├── app.module.ts # Módulo raiz
-├── modules/ # Módulos de negócio (ex: SysLog)
-├── dto/ # Data Transfer Objects
-├── common/ # Helpers, filtros e interceptors
+├── main.ts          # Ponto de entrada
+├── app.module.ts    # Módulo raiz
+├── modules/         # Módulos de negócio (ex: SysLog)
+├── dto/             # Data Transfer Objects
+├── common/          # Helpers, filtros e interceptors
 └── ...
 
 # 📦 Instalação
